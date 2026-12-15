@@ -10,7 +10,7 @@ published: true
 
 지난주 Solana는 메인넷 합의 방식을 바꿨고, 미국 통화감독청은 지급용 스테이블코인 발행사가 지켜야 할 규칙을 확정했다. Fearless Wallet 확장 프로그램에서는 개인키 유출이 확인됐다. OP Mainnet과 Unichain은 OP Stack의 체인 간 메시징을 처음 적용할 네트워크로 지목됐고, Initia는 브리지 사고로 L1과 연결된 롤업을 멈췄다. 한국 표준시로 2026년 10월 19일부터 25일까지의 소식이다.
 
-## 1. Solana 메인넷이 Alpenglow로 전환했다
+## 1. Solana 메인넷, Alpenglow로 전환
 
 Solana는 10월 21일 에포크 1064가 시작되면서 Alpenglow를 활성화했다. TowerBFT에서는 검증자가 투표를 온체인 트랜잭션으로 보냈지만, 이제는 Votor를 통해 투표를 직접 주고받고 모아서 인증서를 만든다. Solana에 따르면 목표 확정 시간은 약 12.8초에서 약 150밀리초로 줄어든다. SVM과 트랜잭션 형식, 프로그램, 수수료 체계는 유지된다. 참여 검증자 654명 중 446명이 제네시스 블록을 인증했고 슬롯 459,653,000에서 전환이 이뤄졌다. 블록 전파를 담당하는 Turbine의 후속인 Rotor는 출시 일정이 정해지지 않았다. [Solana 재단의 전환 가이드](https://solana.com/upgrades/alpenglow)
 
@@ -18,7 +18,7 @@ Solana는 10월 21일 에포크 1064가 시작되면서 Alpenglow를 활성화�
 
 결제나 거래 화면은 더 일찍 완료를 표시할 수 있다. 다만 재시도와 RPC 장애 전환, 정산 안내는 실제 확정 상태와 맞춰야 한다. 클러스터마다 전환 시점이 달랐으므로 활성화 여부는 `getAgGenesisCert`로 확인한다. 검증자에게는 Agave 계열 4.3.2 클라이언트가 필요하다. 매 에포크 투표 계정에는 임대료 면제 기준보다 최소 0.8 SOL을 더 넣어 Validator Admission Ticket을 낼 수 있어야 한다. 납부하지 못하면 다음 에포크에서 투표와 블록 생성에 참여할 수 없다.
 
-## 2. 미국 OCC가 지급용 스테이블코인 발행 규칙을 확정했다
+## 2. 미국 OCC, 지급용 스테이블코인 발행 규칙 확정
 
 미국 통화감독청(OCC)은 10월 21일 GENIUS Act의 최종 시행 규칙을 발표했다. 연방 인가 은행과 저축기관 및 그 자회사, 요건을 갖춘 연방 지점, OCC에 등록한 해외 발행사, 연방 승인을 받은 비은행 발행사, OCC 감독 대상인 주 인가 발행사에 적용된다. 법과 규칙은 2027년 1월 18일 발효된다. 발행 인가나 요건 적용 면제 신청을 언제부터 받을지는 따로 공지할 예정이다. 은행비밀법과 자금세탁 방지, 제재 관련 요건은 재무부가 조율하는 별도의 규칙 제정 절차에서 다룬다. [OCC 최종 규칙 공지](https://www.comptrollerofthecurrency.gov/news-issuances/bulletins/2026/bulletin-2026-50.html)
 
@@ -26,7 +26,7 @@ Solana는 10월 21일 에포크 1064가 시작되면서 Alpenglow를 활성화�
 
 발행사와 인프라 사업자는 장중에도 발행량과 준비금을 대조하고, 상환이 몰리면 신고 시한 안에 대응할 수 있어야 한다. 수탁사가 준비자산을 분리 보관한다는 자료도 필요하다. 거래소와 지갑은 발행사에 직접 상환하는 절차와 시장에서 매도하는 절차를 구분해 안내해야 한다. 시장 가격이 액면가를 벗어나도 발행사의 법적 상환 의무는 유지될 수 있다. OCC는 수정된 주간 및 분기 보고 서식에 대해서도 마지막 30일간 의견을 받는다. [OCC 보고 서식 안내](https://www.comptrollerofthecurrency.gov/news-issuances/bulletins/2026/bulletin-2026-52.html)
 
-## 3. Fearless Wallet 확장 프로그램에서 개인키가 유출됐다
+## 3. Fearless Wallet 확장 프로그램에서 개인키 유출
 
 Polkadot Community Foundation은 10월 21일 Fearless Wallet 브라우저 확장 프로그램의 3.0.1, 3.0.3, 3.0.4, 3.0.5 버전에 개인키를 외부로 보내는 코드가 들어 있었다고 알렸다. 해당 코드는 2025년 2월 TON 관련 변경에 포함됐고 2026년 10월 10일까지 간헐적으로 작동했다. 재단은 Chrome에서 유출을 확인했으며, 삭제된 Firefox 빌드에도 같은 코드가 들어 있었다고 밝혔다. 공지 당시 사용자 8명이 합계 17,286 DOT 규모의 무단 거래를 신고했다. [Polkadot 보안 공지](https://forum.polkadot.network/t/security-notice-fearless-wallet-browser-extension-leaked-private-keys/19058)
 
@@ -34,7 +34,7 @@ Polkadot Community Foundation은 10월 21일 Fearless Wallet 브라우저 확장
 
 지갑 팀은 원본 키에 접근할 수 있는 코드의 범위를 좁히고 담당 리뷰어를 지정해야 한다. 스토어에 제출하기 전에 배포용 번들에서 외부 통신 경로와 비밀정보 접근이 달라졌는지도 확인할 수 있다. 외부 지갑을 추천하는 생태계라면 어떤 제품과 버전을 안내하고 있는지 관리하고, 추천을 철회해야 할 때 사용자에게 빠르게 알릴 방법을 마련해야 한다.
 
-## 4. OP Mainnet과 Unichain이 OP Stack의 첫 체인 간 연동을 준비한다
+## 4. OP Mainnet과 Unichain, OP Stack 첫 체인 간 연동 추진
 
 Optimism Foundation과 Uniswap Labs는 10월 22일 OP Mainnet과 Unichain을 OP Stack 자체 상호운용 기능을 적용할 첫 메인넷 조합으로 발표했다. 출시는 준비 상황과 거버넌스 승인에 달려 있으며, 구체적인 변경 사항은 Upgrade 20과 21, 활성화 제안에서 정해진다. 두 체인이 연동되면 앱은 별도의 브리지 운영 위원회에 맡기던 검증을 참여 체인의 프로토콜과 오류 증명으로 처리할 수 있다. [Optimism 거버넌스 발표](https://gov.optimism.io/t/towards-mainnet-interop-introducing-the-inaugural-unichain-and-op-mainnet-set/10919)
 
@@ -42,7 +42,7 @@ Optimism Foundation과 Uniswap Labs는 10월 22일 OP Mainnet과 Unichain을 OP 
 
 두 체인의 거래가 동시에 성공하거나 실패한다고 가정해선 안 된다. 메시지는 7일 후 만료되며, 기본 프로토콜에서 보내는 메시지는 특정 도착 체인에 묶이지 않는다. 명세가 권장하는 L2 간 메신저를 사용하면 도착 체인을 지정하고 중복 실행을 막을 수 있다. 여러 체인의 잔액이나 스왑을 보여주는 앱은 `unsafe`, `cross-safe`, `finalized` 중 어느 시점에 다음 작업을 진행할지와, 출발 블록이 재편되면 어떻게 복구할지를 미리 시험할 수 있다.
 
-## 5. Initia가 브리지 사고 이후 L1과 롤업을 중단했다
+## 5. Initia, 브리지 사고로 L1과 롤업 가동 중단
 
 Initia는 10월 23일 15시 41분 30초(UTC)에 L1과 연결된 롤업을 멈추고, 검증자와 거래소, 보안팀과 함께 사고를 조사했다. 보도 기간 안에는 전체 사고 보고서와 최종 피해액이 나오지 않았다. Kraken도 INIT 입출금을 중단해 체인 위의 앱뿐 아니라 거래소를 통한 자산 이동까지 영향을 받았다. [Initia 공지](https://x.com/initia/status/2113661738625155217), [Kraken 상태 공지](https://status.kraken.com/incidents/lfz25gyhcpjf)
 
