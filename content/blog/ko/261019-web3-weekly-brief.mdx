@@ -10,7 +10,7 @@ published: true
 
 지난주에는 정품 하드웨어 지갑이 판매점에 들어가는 과정에서 변조된 사실이 드러났다. 이더리움은 Glamsterdam의 Hoodi 테스트 일정을 공개했고, 폴리곤은 병렬 실행 엔진의 취약점을 고쳤다. 유럽에서는 USDC의 준비금 감독을 유럽은행감독청이 직접 맡기로 했고, Marqeta와 Coinbase는 기존 카드 결제를 스테이블코인과 연결하는 구상을 발표했다. 한국 표준시로 2026년 10월 12일부터 18일까지의 소식이다.
 
-## 1. Ledger 정품 지갑이 판매점에 들어가기 전에 변조됐다
+## 1. Ledger 정품 지갑, 판매 전 유통 과정에서 변조
 
 10월 15일 Ledger는 범죄 조직이 정품 기기를 변조한 뒤 동남아시아 판매망에 다시 유통했다고 밝혔다. 변조된 기기는 초기 설정 중 복구 문구를 탈취하도록 만들어졌고, 이후 실제로 지갑에서 자금이 빠져나갔다. Ledger는 기기가 자사 관리 범위를 벗어난 뒤 벌어진 일이라고 설명했다. 칩과 운영체제, 서버에서는 침해가 확인되지 않았다. 피해 기기 수나 전체 피해액은 공개하지 않았다. [Ledger의 공식 안내](https://support.ledger.com/article/Ledger-s-Response-to-the-Hardware-Implant-Attack)
 
@@ -18,7 +18,7 @@ Ledger는 조사 기간에 동남아시아와 홍콩의 공식 유통사와 판�
 
 앱에서 칩이 정품이라고 확인해도 출고 이후 기기 본체나 화면, 초기 설정 과정이 바뀌었는지까지 알 수는 없다. 제조사와 지갑을 추천하는 서비스 모두 사용자가 믿을 만한 구매처를 찾고, 받은 제품에 이상이 있을 때 바로 신고할 수 있게 해야 한다. 판매 이력과 반품 절차도 보안 점검에 포함할 이유다.
 
-## 2. 이더리움이 Glamsterdam의 Hoodi 테스트 일정을 공개했다
+## 2. 이더리움, Glamsterdam의 Hoodi 테스트 일정 공개
 
 이더리움 재단은 10월 16일 발표에서 Glamsterdam을 10월 26일 17시 42분 48초(UTC), 에포크 132,352에 Hoodi 테스트넷에서 활성화할 예정이라고 밝혔다. 같은 에포크에 Hoodi의 가스 한도는 2억으로 오른다. 발표 당시 메인넷 일정은 정해지지 않았다. [이더리움 재단의 Hoodi 공지](https://blog.ethereum.org/2026/10/16/glamsterdam-hoodi-announcement)
 
@@ -26,7 +26,7 @@ Glamsterdam은 실행 계층의 Amsterdam과 합의 계층의 Gloas를 묶은 �
 
 검증자와 빌더 운영자는 실행 클라이언트와 합의 클라이언트를 모두 업데이트하고 블록 내용을 공개하는 새 절차를 시험해야 한다. 컨트랙트와 지갑, RPC, 시뮬레이션 서비스도 테스트넷에서 고정 가스 할당량이나 기존 가스 추정치에 기대는 기능부터 확인할 필요가 있다. [이더리움 재단의 가스 변경 안내](https://blog.ethereum.org/2026/08/24/glamsterdam-repricing)
 
-## 3. 폴리곤이 Bor의 병렬 실행 취약점 두 건을 고쳤다
+## 3. 폴리곤, Bor 병렬 실행 취약점 두 건 수정
 
 Polygon Labs는 검증자와 주요 RPC 제공사에 패치를 먼저 배포한 뒤 10월 15일 Bor 2.10.3을 공개했다. Bor 2.10.1과 2.10.2에서 기본으로 켜져 있던 병렬 실행 엔진 BlockSTM V2의 중간 등급 서비스 거부 취약점 두 건을 수정했다. 폴리곤은 메인넷과 Amoy 테스트넷에서 악용 사례를 확인하지 못했다고 밝혔다. [폴리곤 보안 검토](https://forum.polygon.technology/t/bor-security-bug-fix-review-v2-10-3/22379)
 
@@ -36,7 +36,7 @@ Polygon Labs는 검증자와 주요 RPC 제공사에 패치를 먼저 배포한 
 
 가스로 최종 실행 비용을 제한해도 병렬 처리 중에 버려지는 작업까지 같은 한도에 묶이지는 않는다. 클라이언트와 롤업을 시험할 때 정상 트래픽의 처리량뿐 아니라 유효한 블록을 처리하는 동안 메모리를 얼마나 쓰는지, 불필요한 계산을 얼마나 빨리 취소하는지도 봐야 한다.
 
-## 4. USDC가 유럽연합의 첫 중요 전자화폐 토큰이 됐다
+## 4. EU, USDC를 첫 중요 전자화폐 토큰으로 지정
 
 10월 14일 유럽은행감독청(EBA)은 Circle Internet Financial Europe SAS가 발행한 USDC를 유럽연합의 암호자산 규정인 MiCA에 따라 중요 전자화폐 토큰으로 분류했다. EBA에 신고된 전자화폐 토큰 45개 가운데 중요 기준을 넘은 첫 사례다. [EBA 발표](https://www.eba.europa.eu/publications-and-media/press-releases/eba-classifies-usdc-first-significant-e-money-token-european-union)
 
@@ -44,7 +44,7 @@ Polygon Labs는 검증자와 주요 RPC 제공사에 패치를 먼저 배포한 
 
 유럽에서 USDC를 제공하는 거래소나 지갑, 결제 서비스는 발행사에 문제가 생겼을 때 어느 기관이 무엇을 담당하는지 운영 절차에 반영해야 한다. 가령 준비금과 상환 관련 자료는 EBA 감독 범위에 들고, 위탁 운영 관련 자료는 프랑스 감독청 소관이다. 고객 안내에도 문제를 어디에 문의할 수 있는지 구분해 두는 편이 실제 운영에 도움이 된다.
 
-## 5. Marqeta와 Coinbase가 스테이블코인 잔액을 카드 결제에 연결한다
+## 5. Marqeta와 Coinbase, 스테이블코인 카드 결제 협력
 
 Marqeta는 10월 16일 기업 고객이 스테이블코인 잔액을 바탕으로 카드를 제공할 수 있도록 Coinbase와 협력한다고 발표했다. Coinbase는 스테이블코인을 보관하고 법정화폐로 바꾸는 업무를 맡는다. 온체인 정산은 Base에서, 카드 발급과 결제 처리, 은행 및 카드 네트워크 연계는 Marqeta에서 담당한다. 기업은 은행 영업시간과 관계없이 카드 프로그램에 자금을 넣고, 카드 이용자는 기존 가맹점에서 결제할 수 있다는 구상이다. [Marqeta 발표](https://investors.marqeta.com/news-releases/news-release-details/marqeta-and-coinbase-collaborate-enable-stablecoin-backed-card/)
 
