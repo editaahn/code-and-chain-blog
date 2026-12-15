@@ -1,0 +1,75 @@
+---
+title: "Web3 Weekly Brief 2026/11/30"
+description: "Product and engineering implications of the COLDCARD entropy failure, Ethereum's post-quantum roadmap, Agglayer v1.0, EU stablecoin oversight, and a US token no-action letter"
+date: "2026-11-30"
+category: "crypto"
+subcategory: "web3-brief"
+tags: ["Web3", "Wallet Security", "Ethereum", "Interoperability", "Stablecoins", "Regulation"]
+published: true
+---
+
+Last week forced Web3 teams to examine assumptions that usually sit below the product surface. A hardware wallet's seed-generation path had not reached the entropy source its release process was meant to verify. Ethereum made migration away from elliptic-curve cryptography a protocol priority. Polygon shortened proof-backed cross-chain settlement, while European and US regulators drew more concrete boundaries around stablecoins in DeFi and tokens that sit beside traditional equity.
+
+This brief covers consequential developments from November 23–29, 2026, in Korea Standard Time.
+
+## 1. COLDCARD's postmortem traces weak seeds to the shipping firmware path
+
+Coinkite published its full [COLDCARD seed-generation incident report](https://blog.coinkite.com/reports/coldcard-seed-generation-incident-postmortem-2026-11-23.pdf) last week. From March 29, 2021, through July 30, 2026, affected firmware generated seeds with MicroPython's Yasmarang software pseudorandom generator instead of the intended STM32 hardware random-number generator. Coinkite estimates that the resulting seeds carried roughly 40 bits of effective entropy on Mk2 and Mk3 devices and 72 bits on Mk4, Mk5, and Q devices, rather than the 128-bit target. The company says the 72-bit estimate has not been independently established.
+
+Attackers began regenerating affected private keys offline on July 29. They did not need the device, its PIN, or remote access. As of November 18, Coinkite had received about 300 loss-related support tickets tied to 242 requester accounts, but it says those figures do not establish the total number of victims or losses. The affected population depends on where a seed was created: importing a securely generated external seed into affected firmware did not weaken it, while updating firmware, restoring a backup, or cloning a seed created by the defective path does not repair that seed.
+
+The failure came from build configuration and symbol resolution, not from `libsecp256k1`. A disabled hardware-RNG setting and an ineffective guard allowed `rng_get()` to resolve to Yasmarang. Release checks confirmed that hardware-RNG code existed in the firmware but did not verify that the final seed-generation path in the shipped binary reached it. Statistical output tests could not identify the provenance problem because weak pseudorandom output could still look random.
+
+Coinkite released fixes on July 31 and later added multiple hardware entropy sources, mandatory user-supplied entropy, build-time and boot-time path verification, and fail-closed RNG handling. An independent review found the defect closed within the tested standard-release scope, but users with seeds generated on affected firmware still need to move funds to a newly generated seed. For wallet and signer teams, the broader release lesson is to test security properties against the exact signed artifact and its resolved call path. Source review, reproducible builds, and output-health tests answer different questions; none proves by itself that production key generation reached the intended entropy source.
+
+---
+
+## 2. Ethereum makes hash-based cryptography a protocol priority
+
+The Ethereum Foundation published the first entry in its [post-quantum, post-AI initiative](https://blog.ethereum.org/2026/11/23/pqai-0) on November 23. After more than a year of evaluating signature schemes, the Foundation is advocating hash-based cryptography in three areas: validator signatures, user accounts, and blob commitments. The proposal would remove finality's dependence on elliptic-curve signatures, give wallets a path for users to move to hash-based account signatures, and replace current blob commitments with a hash-based construction.
+
+This is a roadmap and early development effort, not an activated network upgrade. The Foundation says early specifications and a first consensus-layer devnet are in progress. It cited December 2028 as a proposed target and 2029 as its internal deadline, with a timeline review planned for January. It also said some planned features may be removed from upcoming forks to free engineering capacity and that it doubled the size of its protocol security team.
+
+The migration reaches far beyond consensus clients. Tooling built around BLS signatures, contracts that assume existing signature formats, multisigs, staking pools, rollups, hardware signers, and account-recovery systems will all need compatibility work. Hash-based signatures are substantially larger, so node bandwidth, storage, calldata, proof systems, and signing UX become part of the security transition rather than secondary optimizations.
+
+Wallets should not treat this as a future address-format toggle. A safe transition must define how users prove control of an existing account, register or rotate new keys, recover from partial migration, and verify which authorization scheme a contract or device is displaying. Infrastructure teams should begin inventorying elliptic-curve and BLS assumptions in APIs, contracts, custody policies, and data models while the specifications are still changeable. Ethereum is explicitly prioritizing the transition, but its dates and final design remain subject to protocol review and testing.
+
+---
+
+## 3. Polygon cuts proof-backed Agglayer settlement from hours to minutes
+
+Polygon announced [Agglayer v1.0](https://polygon.technology/blog/agglayer-v1) on November 23. Polygon says transfers from Ethereum to a connected chain now settle in under two minutes, while transfers back to Ethereum settle in under 15 minutes instead of about 90. Settlement to Ethereum remains backed by a zero-knowledge proof and unified accounting. A pessimistic proof limits a connected chain to withdrawing no more than the assets deposited into it, which caps the shared bridge's exposure if that chain is compromised.
+
+The lower latency comes from changes across the settlement pipeline. Certificates are emitted when there is activity instead of on a fixed interval, proofs are generated through the Succinct Prover Network, and chains with instant finality do not add another wait. On eligible routes, operators can also make the Ethereum-finality wait optional, saving roughly 15 minutes; operators that want the more conservative setting can retain it. Katana is the first chain on the fast path, while X Layer and the non-EVM Miden network are among the connected systems.
+
+That optional wait is an important product boundary. A ZK proof can verify cross-chain accounting without making every source-chain confirmation policy equivalent. Bridge and treasury interfaces should identify the route, the source chain's finality status, proof generation, Ethereum settlement, and claimability as separate states. Risk teams need latency and reorganization policies per route rather than one generic claim that a transfer is "ZK-secured."
+
+Agglayer also supports chains built on different virtual machines and stacks, including permissioned Besu deployments. That makes message formats, asset identity, failure recovery, and monitoring across heterogeneous chains as important as proof verification. Teams evaluating v1.0 should test the exact route they plan to expose, confirm when funds become recoverable after a failed destination action, and decide whether lower latency justifies skipping an eligible finality wait for that asset and transaction size.
+
+---
+
+## 4. The EBA puts stablecoin access through DeFi gateways under review
+
+The European Banking Authority published a [report on e-money tokens and other stablecoins in DeFi](https://www.eba.europa.eu/sites/default/files/2026-11/33382389-2e75-4da8-845c-4201664befe9/Report%20on%20use%20of%20EMTs%20and%20other%20stablecoins%20in%20decentralised%20finance.pdf) on November 25. It found that stablecoins serve as settlement assets and collateral across decentralized exchanges and lending protocols, even though DeFi represents about 3% of total crypto market capitalization and EU consumer participation remains limited. In the EBA's sample, USDC was the most widely used MiCA-authorized e-money token, while USDT and USDe remained widely used without MiCA authorization.
+
+The report is not a new rule. It does, however, sharpen the regulatory question around the application layer. MiCA excludes services provided without an intermediary in a fully decentralized manner, but centralized crypto-asset service providers increasingly give clients interfaces or structured exposure to DeFi. The EBA reiterated its recommendation that the European Commission assess additional requirements for providers that facilitate access to DeFi, especially lending protocols.
+
+The EBA highlighted three connected risks. Consumers can encounter leverage, liquidation, smart-contract failures, weak disclosures, and limited recourse. DeFi can provide access to stablecoins that are not authorized for public offering or admission to trading in the EU, and yield products may be used to route around MiCA's prohibition on granting interest on e-money tokens. Finally, deeper DeFi-CeFi links can transmit operational, market, and reputational shocks to issuers and gateways, including through liquidations and sudden redemption demand.
+
+For exchanges, wallets, and fintechs serving EU users, the relevant inventory is broader than a token allowlist. Teams need to know when their interface routes a user into a lending market, structured product, or yield strategy; which entity makes the service available; which stablecoin and issuer sit underneath it; and whether the user can exit if a protocol, issuer, or gateway restricts access. Because the report recommends further assessment rather than imposing final obligations, products should preserve this evidence and policy flexibility without presenting the EBA's analysis as settled law.
+
+---
+
+## 5. SEC staff separates Molecule's research tokens from a later equity path
+
+On November 24, the SEC's Division of Corporation Finance issued a [no-action response to Molecule AG](https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-corporation-finance-no-action/molecule-ag-112426). Staff said it would not recommend enforcement if Molecule's US subsidiary offers and sells Project Tokens without Securities Act registration and does not register them as a class of equity securities, provided the offering follows the facts in counsel's request. The response is an enforcement position based on those representations, not a Commission rule or a legal conclusion; different facts may produce a different result.
+
+Molecule's [incoming letter](https://www.sec.gov/files/corpfin/no-action/molecule-ag-nal-111926.pdf) describes a dual structure for each research project. A LabsCo owns intellectual property, runs the research, maintains protocol infrastructure, and may generate revenue. A research-focused unincorporated nonprofit association organizes token holders but does not hold material assets or operate a for-profit business. Project Tokens can be sold for fiat or crypto, airdropped, or awarded for tasks such as reviewing proposals and contributing data. They provide protocol access, association membership, research content, and non-binding participation, but no yield or right to company income, profits, or assets.
+
+LabsCo may later conduct a separate registered or exempt equity offering. Holding or locking Project Tokens creates no right to receive shares, and applicants must pass a separate eligibility and compliance process. If an investor receives equity, locked tokens can act as onchain identity credentials for voting and distributions, but the offchain equity record supplies the legal rights. Molecule also represented that its white paper and marketing will describe the functional utility, token distribution, locking, risks, and separation from investment returns.
+
+The practical lesson is narrow but useful. A token cannot inherit the economics of a separate equity instrument through vague product copy or an ambiguous smart-contract link. Teams pursuing a dual token-and-equity model need distinct issuance flows, records, rights, compliance checks, and user interfaces, with tests that prevent token ownership or locking from accidentally granting financial entitlements. The no-action response offers one fact-specific architecture, not a reusable safe harbor for utility-token launches.
+
+---
+
+> This brief is based on analysis generated with Codex each Monday. It is published only after the blog operator's direct review and approval.
