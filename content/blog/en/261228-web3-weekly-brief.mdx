@@ -1,0 +1,53 @@
+---
+title: "Web3 Weekly Brief 2026/12/28"
+description: "Scroll’s DeFi exit, Treasury’s state stablecoin rules, Paribu’s hot-wallet breach, Cosmos release support, and JPYSC’s Ethereum rollout"
+date: "2026-12-28"
+category: "crypto"
+subcategory: "web3-brief"
+tags: ["Web3", "DeFi", "Stablecoins", "Regulation", "Custody", "Cosmos"]
+published: true
+---
+
+Last week, Scroll’s DAO approved a network upgrade that will end support for DeFi apps, and the U.S. Treasury gave eligible state-approved stablecoin issuers a limited runway to keep issuing. Paribu disclosed how much left its hot wallet, Cosmos Labs set a new support policy for its software stack, and SBI set a date for external transfers of its yen stablecoin. The brief covers December 21–27, 2026, Korea Standard Time.
+
+## 1. Scroll’s DeFi exit puts bridge routes on different clocks
+
+On December 24, Scroll’s DAO [approved the shift to a permissioned network for private AI applications](https://gov.scroll.io/proposals/90097104780413001128752993492709906833045081283593428807507400957199009605274). The vote authorized the network upgrade, which Scroll is [targeting for January 6, 2027](https://ethdaily.net/2026/12/24/scroll-dao-approves-shift-to-private-ai-applications-targets-jan-6-for-defi-phaseout/). Scroll [asked users to close DeFi positions and move assets to Ethereum before January 1](https://forum.scroll.io/t/revised-proposal-evolving-scroll-into-a-privacy-focused-application-specific-network-for-ai/1887). Axelar’s [December 23 notice](https://crypto.news/axelar-scroll-bridge-withdrawal-deadline/) asked users who brought assets to Scroll through its bridge to move them to another Axelar-supported chain before December 31.
+
+Scroll says its bridge will continue to support ETH, USDC, USDT, and other eligible assets after the upgrade. An open lending position or a token brought in through a different bridge can require a separate exit. Wallets and portfolio apps can show which exit routes are still available for each asset and which positions users need to unwind first.
+
+---
+
+## 2. Treasury sets the terms for state-regulated stablecoin issuance
+
+On December 23, the U.S. Treasury [issued its final rule on state regulatory regimes under the GENIUS Act](https://home.treasury.gov/news/press-releases/sb0721/). Issuers with up to $10 billion in total outstanding issuance can opt for state regulation when the state’s regime meets the federal standard for substantial similarity. Treasury said it would announce when the Stablecoin Certification Review Committee will begin accepting state certifications.
+
+The [safe harbor](https://home.treasury.gov/system/files/136/TreasuryStateSimilarityFinalRule.pdf#page=201) gives eligible issuers up to 12 months from January 18, 2027, while their states seek certification. It applies to issuers that were already issuing under state approval before December 1, 2026. New issuance must stay within the ordinary course of business and cannot exceed twice the amount issued in the year before that cutoff. Payment platforms that depend on fresh issuance can use those conditions to review how much minting capacity an issuer can commit to and what happens if its regulatory status changes mid-contract.
+
+---
+
+## 3. Paribu reports $13.58 million in unauthorized hot-wallet withdrawals
+
+Paribu’s [December 26 preliminary report](https://www.paribu.com/22-aralik-2026-on-bulgu-raporu) said 39 unauthorized withdrawals sent about $13.58 million from its hot wallet on December 22, local time. The exchange traced the incident from a third-party security product into its production environment. Paribu said the custody system’s controls blocked further transfers, leaving 214 unauthorized requests unsigned, and that its blockchain signing keys remained secure. The company [confirmed that withdrawals had reopened](https://www.paribu.com/destek/duyurular/24-aralik-2026-guvenlik-hadisesine-iliskin-guncelleme-tum-cekme-islemleri-yeniden-acildi) and said it would absorb the financial impact.
+
+A compromised withdrawal service can submit requests that the custody system accepts with legitimate keys. For an exchange, that makes the authority to request a withdrawal as important to test as the isolation of the signer. Independent checks against approved withdrawal records, limits across related transfers, and a way to pause withdrawals outside the affected application give custody operators more ways to contain an incident.
+
+---
+
+## 4. Cosmos Labs moves to one supported stack at a time
+
+On December 21, Cosmos Labs [announced a support policy](https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys) that starts with its planned first-quarter 2027 release. It will test one supported version each of Cosmos SDK, CometBFT, Cosmos EVM, and CosmWasm together. Superseded versions will receive security patches for three months. Cosmos Labs also said it will wait for a compatible `ibc-go` release before replacing the supported Cosmos SDK or CometBFT version.
+
+Operators running Cosmos SDK 0.54 or CometBFT 0.39 already have a nearer-term decision. Both versions have stopped receiving patches, and Cosmos Labs directs teams to [SDK 0.55 and CometBFT 0.40](https://docs.cosmos.network/sdk/latest/release-family). The new policy gives appchain teams a clearer upgrade deadline. For chains with EVM and IBC integrations, a staging upgrade can verify RPC behavior and relayer compatibility against the same version set before validators move production.
+
+---
+
+## 5. SBI schedules external transfers for its yen stablecoin
+
+On December 25, SBI and its partners [announced that SBI VC Trade plans to open external JPYSC deposits and withdrawals on January 6](https://www.sbigroup.co.jp/news/2026/1225_16818.html). The service will initially support Ethereum mainnet. JPYSC has been available inside SBI VC Trade accounts since June. SBI Shinsei Trust Bank issues the token, and holders can [redeem it for yen through SBI VC Trade](https://www.startale.com/en/learn/what-is-a-yen-stablecoin).
+
+External transfers give wallets and payment apps a way to receive JPYSC directly on Ethereum. The exchange will still review outgoing transfers, and SBI [says large withdrawals may complete after the day they were requested](https://www.sbigroup.co.jp/news/pdf/2026/1225_b.pdf). A settlement product needs to account for that gap between onchain transfer finality and exchange processing. SBI is also exploring JPYSC subscriptions and redemptions for a planned tokenized yen money market fund, which would give the stablecoin a use as the cash leg of a yen-denominated investment.
+
+---
+
+> This brief is based on analysis generated with Codex each Monday. It is published only after the blog operator's direct review and approval.
